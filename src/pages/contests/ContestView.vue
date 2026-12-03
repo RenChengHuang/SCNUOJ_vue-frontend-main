@@ -18,6 +18,7 @@ const order = ref({})
 
 // 查询结果
 const contests = ref([])
+const loaded = ref(false)
 
 
 
@@ -35,6 +36,7 @@ const getContestList = async()=> {
     status: record.contestStatus==1? "不开放": "开放"
   }))
   total.value = res.data.total;
+  loaded.value = true;
   
 }
 
@@ -57,9 +59,9 @@ onMounted(() =>{
 
 
 <template>
-<div class="card-container">
-    <ContestCard v-for="contest in contests" :key="contest.id" :contest="contest" />
-  </div>
+<main class="oj-page"><h1>比赛</h1><p>选择一场比赛，查看赛题、评测与榜单。</p><div class="card-container">
+    <ContestCard v-for="contest in contests" :key="contest.contestNum" :contest="contest" />
+  </div><p v-if="loaded && !contests.length">当前暂无比赛。</p></main>
 </template>
 
 
@@ -68,6 +70,6 @@ onMounted(() =>{
 .card-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px; /* 控制卡片之间的间距 */
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px; /* 控制卡片之间的间距 */
 }
 </style>

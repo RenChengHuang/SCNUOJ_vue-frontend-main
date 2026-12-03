@@ -10,3 +10,4 @@ export const teamLoginService = async ({Account , password}) => axios.post('/gzh
     teamAccount: Account,
     password: password
 });
+export const registerService = data => axios.post('/gzhuoj-user/user/register', data)

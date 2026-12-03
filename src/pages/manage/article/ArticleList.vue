@@ -16,6 +16,8 @@
 </template>
 
 <script lang="ts" setup>
+import { ref } from 'vue';
+const input=ref('');
 //表格内数据
 const tableData = [
   {

@@ -1,8 +1,9 @@
-import { createRouter, createWebHistory } from 'vue-router';
+import { createRouter, createWebHistory, RouterView } from 'vue-router';
 import type { RouteRecordRaw } from 'vue-router';
 
 const routes: Array<RouteRecordRaw> = [
 
+  { path: '/ai', name: 'ai-coach', component: () => import('../pages/AiCoach.vue') },
   // 1 重定向 规则定义 
   {
     path: '/',
@@ -12,8 +13,11 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: '/auth',
     name: 'auth',
-    component: () => import('../pages/auth/Auth.vue'),
+    component: RouterView,
     children: [
+      {
+        path: 'register', name: 'register', component: () => import('../pages/auth/Login.vue'),
+      },
       {
         path: 'login',
         name: 'login',
@@ -29,7 +33,7 @@ const routes: Array<RouteRecordRaw> = [
   },
   // 4. problem
   {
-    path: '/problem',
+    path: '/problem/:id?',
     name: 'problems',
     component: () => import('../pages/problems/ProblemSet.vue'),
   },
@@ -137,4 +141,9 @@ const router = createRouter({
   routes
 });
 
+router.beforeEach(to => {
+  if ((to.path.startsWith('/contest') || to.path.startsWith('/manage')) && !localStorage.getItem('token')) {
+    return { name: 'login', query: { next: to.fullPath } }
+  }
+})
 export default router;

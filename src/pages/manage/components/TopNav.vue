@@ -1,9 +1,9 @@
 <template>
   <el-menu
-    :default-active="activeIndex"
+    
     class="el-menu-demo;"
     mode="horizontal"
-    @select="handleSelect"
+    
     style="background-color:rgb(20,55,95);"
   >
     <el-sub-menu index="1" class="white-text">

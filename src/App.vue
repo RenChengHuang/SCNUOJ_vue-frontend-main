@@ -8,13 +8,13 @@
         v-show="isShow"
         style="background-color: rgb(250, 250, 250); overflow: hidden"
       >
-        <SideNav @click="toggleShow" />
+        <SideNav />
       </el-aside>
 
       <!--主要内容-->
       <el-container style="background-color: rgb(255, 255, 255)">
         <el-main style="padding: 0">
-          <el-button class="floating-button" @click="toggleShow" size="large">
+          <el-button aria-label="展开或收起导航" class="floating-button" @click="toggleShow" size="large">
             <div v-if="isShow">
               <el-icon style="font-size: 24px;"><Expand /></el-icon>
             </div>

@@ -191,7 +191,7 @@ import MdEditor from "@/components/MdEditor.vue";
 import { ref } from "vue";
 import {createContestService} from "@/api/contest.js"
 import {numberToLetter} from '@/utils/transferUtils.js'
-import { describe } from "node:test";
+import { ElMessage } from "element-plus";
 
 
 const contestNum = ref(1001)
@@ -245,7 +245,7 @@ const addRow = () => {
   });
 };
 
-const removeRow = (index) => {
+const removeRow = (index: number) => {
   if (selectedProblems.value.length > 1) {
     selectedProblems.value.splice(index, 1);
   } else {
@@ -253,7 +253,7 @@ const removeRow = (index) => {
   }
 };
 
-const moveUp = (index) => {
+const moveUp = (index: number) => {
   if (index > 0) {
     const temp = selectedProblems.value[index];
     selectedProblems.value[index] = selectedProblems.value[index - 1];
@@ -263,7 +263,7 @@ const moveUp = (index) => {
   }
 };
 
-const moveDown = (index) => {
+const moveDown = (index: number) => {
   if (index < selectedProblems.value.length - 1) {
     const temp = selectedProblems.value[index];
     selectedProblems.value[index] = selectedProblems.value[index + 1];

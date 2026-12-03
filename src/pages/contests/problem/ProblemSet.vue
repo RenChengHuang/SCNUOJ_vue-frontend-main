@@ -7,7 +7,7 @@
       stripe
       :data="problems"
       style="width: 100%"
-      :row-class-name="tableRowClassName"
+      
     >
       <el-table-column prop="problemLetterInContest" label="ID" width="100">
         <template v-slot="scope">
@@ -46,33 +46,9 @@ onMounted(() => {
 
 // console.log('Current contestNum:', contestNum);
 
-const tableRowClassName = ({
-  row,
-  rowIndex,
-}: {
-  row: User;
-  rowIndex: number;
-}) => {
-  if (row.commit === "1") {
-    return "success-row";
-  } else if (row.commit === "2") {
-    return "warning-row";
-  }
-  // 如果commit不是1也不是2，或者未定义，则不返回特殊类名
-  return "";
-};
+const problems = ref<Array<ProblemRecord & {title:string,problemLetterInContest:string}>>([])
 
-const problems = ref([
-  {
-    problemNumStr: "A",
-    title: "Cool, It's Yesterday Four Times More",
-    calculate: "500",
-    id: "100"
-  }
-]
-)
-
-const goToProblemDetail = (id: number) => {
+const goToProblemDetail = (id: string) => {
   // 使用router.push来导航到/detail路由，并传递查询参数
   router.push({
     name: "contest-problem",
@@ -88,10 +64,11 @@ const getContestProblemsList = async () =>{
   const res = (await getContestProblemsService({contestNum: route.params.contestNum})).data;
   problems.value = res.data.map((record: ProblemRecord) =>({
     problemNum: record.problemNum,
-    problemNumInContest: record.problemLetterIndex,
+    problemLetterIndex: record.problemLetterIndex,
+    problemName: record.problemName,
     problemLetterInContest: numberToLetter(record.problemLetterIndex),
     title: record.problemName,
-    timeLimit: record.timeLimit,
+    timeLimit: record.timeLimit / 1000,
     memoryLimit: record.memoryLimit, 
     accepted: record.accepted,
     AC: record.AC

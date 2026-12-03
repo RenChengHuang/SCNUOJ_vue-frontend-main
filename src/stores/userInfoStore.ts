@@ -11,6 +11,7 @@ export const userInfoStore = defineStore('userInfo', () =>{
     const clearToken = () =>{
         token.value = ''
         localStorage.removeItem('token');
+        userAccount.value = userName.value = teamAccount.value = teamName.value = ''
     }
     
     // 个人用户常用公开信息维护

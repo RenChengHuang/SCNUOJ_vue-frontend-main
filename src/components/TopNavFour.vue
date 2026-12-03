@@ -1,9 +1,9 @@
 <template>
   <el-menu
-    :default-active="activeIndex"
+    
     class="el-menu-demo"
     mode="horizontal"
-    @select="handleSelect"
+    
     style="  background-color: #3C565A;"
   >
     <el-menu-item index="1" class="color" @click="gotToContestProblem">题目</el-menu-item>
@@ -19,15 +19,15 @@ import { useRouter,useRoute} from "vue-router";
 const router = useRouter();
 const route = useRoute();
 
-import { inject } from 'vue';
+import { inject, type Ref } from 'vue';
 
 // 使用 inject 获取从父组件传递的 isShow 和 toggleShow
-const isShow = inject('isShow');
+const isShow = inject<Ref<boolean>>('isShow');
 
 
 
 const gotToContestProblem = () => {
-  isShow.value=false;
+  if (isShow) isShow.value=false;
   // 使用router.push来导航到/detail路由，并传递查询参数
   router.push({
     name: "contest-problem-set",

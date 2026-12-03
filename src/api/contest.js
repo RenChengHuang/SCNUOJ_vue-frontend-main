@@ -28,8 +28,6 @@ export const createContestService = async ({
     endTimes: contestTime[1].getTime(),
     goldRadio: goldRadio,
     silverRadio,
-    silverRadio,
-    bronzeRadio,
     bronzeRadio,
     goldCount: goldCount,
     silverCount: silverCount,
@@ -67,15 +65,13 @@ export const submitService = async ({
   problemLetterIndex,
   language,
   code,
-  teamAccount,
 }) =>
   axios.post("/gzhuoj-contest/submit", {
     contestNum: contestNum,
     problemLetterIndex: problemLetterIndex,
     language: language,
     code: code,
-    teamAccount: teamAccount,
-  });
+    });
 
 export const getLanguageOptionsService = async ({ contestNum }) =>
   axios.get("/gzhuoj-contest/regular/contest/options/language", {
@@ -142,19 +138,5 @@ export const getContestSubmissionsService = async ({
   });
 
 
-export const getContestBoardService = async ({
-  contestNum,
-  teamNameSelected,
-  schoolSelected,
-  currentPage,
-  pageSize
-}) =>
-  axios.get("/gzhuoj-contest/regular/contest/board", {
-    params: {
-      contestNum: contestNum,
-      teamNameSelected: teamNameSelected,
-      schoolSelected: schoolSelected,
-      current: currentPage,
-      size: pageSize
-    },
-  });
+export const getContestBoardService = ({ contestNum, practice = false }) =>
+  axios.post('/gzhuoj-contest/board/show', { contestNum, practice })

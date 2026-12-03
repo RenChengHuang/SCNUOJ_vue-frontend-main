@@ -8,7 +8,7 @@ const route = useRoute();
 const router = useRouter();
 
 // 保存题目内容字段
-const problemTitle = ref("最长上升子序列和");
+const problemTitle = ref("");
 
 const descriptionHtml = ref(`123213213213`);
 const inputDescriptionHtml = ref(``);
@@ -40,6 +40,7 @@ const getProblemContentEvent = async () => {
     problemNumInContest: problemLetterIndex
   })).data;
   console.log(res);
+  problemTitle.value = res.data.problemName;
   descriptionHtml.value = res.data.descriptionHtml;
   inputDescriptionHtml.value = res.data.inputDescriptionHtml;
   outputDescriptionHtml.value = res.data.outputDescriptionHtml;

@@ -17,14 +17,14 @@
           <!--这里还没设置好，应该每一个按钮对应不同信息，这个后面再改改,md,还有一个bug是为什么只能点击一次wc-->
           <div v-show="changbutton1">
             <el-button
-              @click="reserved1(scope.$index, scope.row)"
+              @click="reserved1()"
               type="warning"
               >Reserved</el-button
             >
           </div>
           <div v-show="!changbutton1">
             <el-button
-              @click="available1(scope.$index, scope.row)"
+              @click="available1()"
               type="warning"
               >Available</el-button
             >
@@ -43,6 +43,7 @@
 <script lang="ts" setup>
 import { ref } from "vue";
 
+const input=ref('');
 const changbutton1 = ref(true);
 const reserved1 = () => {
   changbutton1.value = !changbutton1.value;

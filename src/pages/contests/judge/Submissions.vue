@@ -1,266 +1,33 @@
-<template>
-  <TopNavFour />
-  <div style="padding: 20px">
-    <el-row :gutter="20">
-      <el-col :span="5">
-        <div>
-          <!-- <el-text>aaa</el-text> -->
-          <!--这里是题目的选择，但需要和后端拿数据就没显示-->
-          <el-select v-model="problemLetter" placeholder="problem" size="large" style="width: 200px">
-            <el-option v-for="item in problemOptions" :key="item.value" :label="item.key" :value="item.value" />
-          </el-select>
-        </div>
-      </el-col>
-
-      <el-col :span="5">
-        <el-select v-model="school" placeholder="School" size="large" style="width: 200px">
-          <el-option v-for="item in school_options" :key="item.value" :label="item.label" :value="item.value" />
-        </el-select>
-      </el-col>
-
-      <el-col :span="5">
-        <el-select v-model="team" placeholder="Team" size="large" style="width: 200px">
-          <el-option v-for="item in team_options" :key="item.value" :label="item.label" :value="item.value" />
-        </el-select>
-      </el-col>
-
-      <el-col :span="5">
-        <el-select v-model="status" placeholder="Status" size="large" style="width: 200px">
-          <template #default="{ item, index }">
-            <el-option v-for="(item, index) in status_options" :key="item.value" :value="item.value">
-              <span :style="{ color: getStatusColor(item.value) }">{{
-                item.label
-              }}</span>
-            </el-option>
-          </template>
-        </el-select>
-      </el-col>
-      <el-col :span="3">
-        <el-button @click="getSubmissionsEventHandler()">
-          <el-icon>
-            <Search />
-          </el-icon>
-        </el-button>
-      </el-col>
-    </el-row>
-  </div>
-  <div>
-    <el-table :data="submissions" style="width: 100%" height="700">
-      <el-table-column prop="problemLetter" label="PROBLEM" width="200">
-        <template v-slot="scope">
-          <div :style="{
-            backgroundColor: getProblemColor(scope.row.problemLetter),
-            width: '20px',
-            height: '20px',
-            display: 'inline-block',
-            marginRight: '10px',
-            borderRadius: '20%',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            textAlign: 'center',
-          }">
-            <div style="color: white">
-              {{ scope.row.problemLetter }}
-            </div>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column prop="school" label="SCHOOL" width="400" />
-      <el-table-column prop="team" label="TEAM" width="400" />
-      <el-table-column prop="status" label="STATUS" width="200">
-        <template v-slot="scope">
-          <div :style="{
-            color: getStatusColor(scope.row.status),
-          }">
-            {{ scope.row.status }}
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column prop="submitTime" label="SUBMIT TIME" width="150">
-      </el-table-column>
-      <el-table-column prop="school" label="LANGUAGE" width="150" />
-      <el-table-column prop="detail" label="DETAIL">
-        <template #default="scope">
-          <div @click="goToDetail(scope.row.detail)" style="cursor: pointer">
-            {{ scope.row.detail }}
-          </div>
-        </template>
-      </el-table-column>
-    </el-table>
-  </div>
-  <el-pagination :visible=true v-model:current-page="currentPage" v-model:page-size="pageSize"
-    :page-sizes="[10, 20, 30, 40, 50, 60]" layout="total, sizes, prev, pager, next, jumper" :total="total"
-    @size-change="getSubmissionsEventHandler" @current-change="getSubmissionsEventHandler" @prev-click="getSubmissionsEventHandler" @next-click="getSubmissionsEventHandler" />
-</template>
-
 <script setup>
-import { onMounted, ref } from "vue"
-import { useRouter, useRoute } from "vue-router"
-import TopNavFour from "../../../components/TopNavFour.vue"
-import { getProblemColor, getStatusColor, numberToLetter ,getStatusMessage} from "@/utils/transferUtils.js"
-import { getContestSubmissionsService } from "@/api/contest.js"
-import { letterToNumber } from "@/utils/transferUtils.js"
-
-const router = useRouter();
-const route = useRoute();
-
-// 分页器、相关字段：
-const currentPage = ref(1)
-const pageSize = ref(10)
-const total = ref(0)
-
-const problemLetter = ref(null)
-const school = ref(null);
-const team = ref(null);
-const status = ref(null);
-
-
-
-const problemOptions = [
-  { key: "A", value: "0" }
-]
-const school_options = [
-  { key: "中山大学", value: "中山大学" },
-  { key: "华南理工大学", value: "华南理工大学" },
-  { key: "广州大学", value: "广州大学" },
-  { key: "广东工业大学", value: "广东工业大学" },
-  { key: "华南师范大学", value: "华南师范大学" },
-];
-const team_options = [
-  { value: "Team A", label: "Team A" },
-  { value: "Team B", label: "Team B" },
-  { value: "Team C", label: "Team C" },
-];
-const status_options = [
-  { value: "Accepted", label: "Accepted" },
-  { value: "Compilation Error", label: "Compilation Error" },
-  { value: "Memory Limit Exceeded", label: "Memory Limit Exceeded" },
-  { value: "Output Limit Exceeded", label: "Output Limit Exceeded" },
-  { value: "Runtime Error", label: "Runtime Error" },
-  { value: "Time Limit Exceeded", label: "Time Limit Exceeded" },
-  { value: "Wrong Answer", label: "Wrong Answer" },
-];
-
-//这里的detail应该得是每一个队伍自己题目的提交索引，根据这个来展示不同的页面
-const submissions = ref([
-  {
-    problem: "A",
-    school: "广州大学",
-    team: "888队",
-    status: "Accepted",
-    submit_time: "04:59:59",
-    detail: "11224",
-  },
-  {
-    problem: "B",
-    school: "广州大学",
-    team: "888队",
-    status: "Compilation Error",
-    submit_time: "04:59:59",
-    detail: "11223",
-  },
-  {
-    problem: "C",
-    school: "广州大学",
-    team: "888队",
-    status: "Memory Limit Exceeded",
-    submit_time: "04:59:59",
-  },
-  {
-    problem: "D",
-    school: "广州大学",
-    team: "888队",
-    status: "Output Limit Exceeded",
-    submit_time: "04:59:59",
-  },
-  {
-    problem: "E",
-    school: "广州大学",
-    team: "888队",
-    status: "Runtime Error",
-    submit_time: "04:59:59",
-  },
-
-  {
-    problem: "F",
-    school: "广州大学",
-    team: "888队",
-    status: "Time Limit Exceeded",
-    submit_time: "04:59:59",
-  },
-  {
-    problem: "G",
-    school: "广州大学",
-    team: "888队",
-    status: "Wrong Answer",
-    submit_time: "04:59:59",
-  },
-  {
-    problem: "H",
-    school: "广州大学",
-    team: "888队",
-    status: "Wrong Answer",
-    submit_time: "04:59:59",
-  },
-  {
-    problem: "I",
-    school: "广州大学",
-    team: "888队",
-    status: "Accepted",
-    submit_time: "04:59:59",
-  },
-  {
-    problem: "J",
-    school: "广州大学",
-    team: "888队",
-    status: "Accepted",
-    submit_time: "04:59:59",
-  },
-]);
-const goToDetail = (detailId) => {
-  // 使用router.push来导航到/detail路由，并传递查询参数
-  router.push({
-    path: "/detail",
-    query: {
-      detail: detailId, // 这里传递的是detailId参数
-    },
-  });
-  console.log("跳转detail页面");
-};
-
-const getSubmissionsEventHandler = async () => {
-  const res =  (await getContestSubmissionsService({
-    contestNum: route.params.contestNum,
-    problemLetterIndex: letterToNumber(problemLetter.value),
-    teamName: team.value,
-    school: school.value,
-    status: status.value,
-
-    currentPage: currentPage.value,
-    pageSize: pageSize.value,
-  })).data;
-  submissions.value = res.data.records.map(
-    record => ({
-      problemLetter: numberToLetter(record.problemLetterIndex),
-      school: record.school,
-      submitTime: record.submitTime,
-      detail: record.submitId,
-      status: getStatusMessage(record.status),
-      team: record.teamName
-    })
-  )
-  console.log("size:", submissions.value.length)
-  console.log("value", submissions.value)
-  total.value = res.data.total;
+import {ref,watch} from 'vue'
+import {useRoute} from 'vue-router'
+import TopNavFour from '@/components/TopNavFour.vue'
+import {readAttempts,useLive,verdict,languages,letter} from './attempts.js'
+const route=useRoute(),before=ref(null),stack=ref([])
+const draft=ref({problem:'',status:'',school:'',team:''}), filters=ref({})
+function filter(){
+  const {problem,status,school,team}=draft.value
+  filters.value={problem:problem.trim()?problem.trim().toUpperCase().charCodeAt(0)-65:null,status:status===''?null:Number(status),school,team}
+  before.value=null;stack.value=[]
 }
-
-onMounted(() => {
-  getSubmissionsEventHandler()
-})
-
+watch(()=>[route.query.account,route.params.contestNum],()=>{before.value=null;stack.value=[]})
+const {data,error,busy,refresh}=useLive([()=>route.params.contestNum,()=>route.query.account,before,filters],
+  ()=>readAttempts({contestNum:route.params.contestNum,account:route.query.account,before:before.value,...filters.value}),()=>before.value===null)
+function older(){stack.value.push(before.value);before.value=data.value.items.at(-1).id}
+function newer(){before.value=stack.value.pop()}
 </script>
+<template><TopNavFour/><main class="oj-page"><div class="oj-section"><h1>提交记录</h1><button class="oj-secondary" @click="refresh">刷新</button></div>
+<form class="filters" @submit.prevent="filter"><label>题号 <input v-model="draft.problem" pattern="[A-Za-z]" maxlength="1" size="3" placeholder="A"></label>
+<label>结果 <select v-model="draft.status"><option value="">全部</option><option v-for="n in 17" :key="n" :value="n-1">{{verdict(n-1)}}</option></select></label>
+<label>学校 <input v-model="draft.school" size="10"></label><label>选手 / 队伍 <input v-model="draft.team" size="12"></label>
+<button class="oj-secondary">筛选</button></form>
+<p v-if="route.query.account">参赛账号 {{route.query.account}} · <router-link :to="{name:'contest-submission-detail',params:{contestNum:route.params.contestNum}}">查看全部</router-link></p>
+<p v-if="error" role="alert">{{error}}</p><p v-if="busy">正在读取…</p>
+<template v-if="data"><p v-if="!data.publicSources">当前只公开自己的提交，赛后解榜时可查看其他选手的代码。</p>
+<div v-if="data.items.length" class="oj-scroll"><table class="oj-table"><thead><tr><th>提交</th><th>选手 / 队伍</th><th>题目</th><th>结果</th><th>语言</th><th>提交时间</th></tr></thead><tbody>
+<tr v-for="r in data.items" :key="r.id"><td><router-link :to="{name:'submissionDetail',params:{contestNum:route.params.contestNum,submissionId:r.id}}">#{{r.id}}</router-link></td><td>{{r.name}}</td><td>{{letter(r.problem)}}</td><td>{{verdict(r.status)}}</td><td>{{languages[r.language]}}</td><td>{{r.submitted}}</td></tr>
+</tbody></table></div><p v-else>当前范围内暂无可查看的提交。</p>
+<button v-if="stack.length" class="oj-secondary" @click="newer">上一页</button> <button v-if="data.items.length===30" class="oj-secondary" @click="older">更早提交</button>
+</template></main></template>
 
-<style scoped>
-/* 可根据需要在此添加其他样式 */
-</style>
+<style scoped>.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:1rem 0}.filters input,.filters select{padding:.35rem}</style>
