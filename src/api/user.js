@@ -1,6 +1,6 @@
 import axios from '@/utils/axios.js'
 
-export const userManagerListService = async ({search, currentPage, pageSize}) => axios.get('/gzhuoj-user/admin/userManager/userList', {
+export const userManagerListService = async ({search, currentPage, pageSize}) => axios.get('/scnuoj-user/admin/userManager/userList', {
     params: {
         search: search,
         current: currentPage,
@@ -8,6 +8,6 @@ export const userManagerListService = async ({search, currentPage, pageSize}) =>
     }
 });
 
-export const userDelByUserAccount = async(userAccount) => axios.post('/gzhuoj-user/admin/usermanager/delete', {
+export const userDelByUserAccount = async(userAccount) => axios.post('/scnuoj-user/admin/usermanager/delete', {
     userAccount: userAccount
 });

@@ -11,7 +11,7 @@ async function ask(review=false){
  steps.value=[]
  const path=route.fullPath
  try{
- const r=await client.post('/gzhuoj-contest/coach',{review,question:review?'自动训练复盘':question.value,consent:consent.value,contestNum:route.query.contestNum,submissionId:route.query.submissionId},{timeout:65000})
+ const r=await client.post('/scnuoj-contest/coach',{review,question:review?'自动训练复盘':question.value,consent:consent.value,contestNum:route.query.contestNum,submissionId:route.query.submissionId},{timeout:65000})
  if(path===route.fullPath){answer.value=r.data.data.answer;steps.value=r.data.data.steps||[]}
  }catch(e){if(path===route.fullPath)error.value=e.message}finally{busy.value=false}
 }

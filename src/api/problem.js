@@ -19,7 +19,7 @@ export const createProblem = async ({
   author,
   problemType,
 }) =>
-  axios.post("/gzhuoj-problem/problem/create", {
+  axios.post("/scnuoj-problem/problem/create", {
     problemName: problemTitle,
     problemNum: problemNum,
     timeLimit: timeLimit,
@@ -42,7 +42,7 @@ export const testCaseUploadService = async ({ problemNum, testCase }) => {
   formData.append("problemNum", problemNum);
   formData.append("testCase", testCase);
 
-  return await axios.post("/gzhuoj-problem/judge/testcase/upload", formData, {
+  return await axios.post("/scnuoj-problem/judge/testcase/upload", formData, {
     headers: {
         'Content-Type': 'multipart/form-data'        
     }
@@ -54,7 +54,7 @@ export const testCaseUploadService = async ({ problemNum, testCase }) => {
 // 查
 export const getProblemContent = async({
     problemNum
-}) => axios.post('gzhuoj-problem/problem/get/contents', {
+}) => axios.post('scnuoj-problem/problem/get/contents', {
     problemNum: problemNum
 })
 

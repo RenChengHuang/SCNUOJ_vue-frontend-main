@@ -8,7 +8,7 @@ export function boardEvents(contestNum, changed) {
   async function connect() {
     try {
       const api=client.defaults.baseURL.replace(/\/$/,'')
-      const response=await fetch(api+'/gzhuoj-contest/board/events?contestNum='+encodeURIComponent(contestNum),
+      const response=await fetch(api+'/scnuoj-contest/board/events?contestNum='+encodeURIComponent(contestNum),
         {headers:{Accept:'text/event-stream',token:userInfoStore().token},signal:abort.signal,cache:'no-store'})
       if(!response.ok || !response.headers.get('content-type')?.includes('text/event-stream')) return
       const reader=response.body.getReader(), decoder=new TextDecoder()

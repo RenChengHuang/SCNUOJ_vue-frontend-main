@@ -4,8 +4,8 @@ export const languages=['C','C++17','Java','Python','Go']
 const verdicts=['通过','输出格式错误','答案错误','运行超时','内存超限','输出超限','运行错误','编译错误','等待评测','派发失败','评测系统错误','已取消','正在评测','退出码异常','评测器内部错误','测试文件错误','运行被中断']
 export const verdict = n => verdicts[n] ?? '未知状态'
 export const letter = n => String.fromCharCode(65+Number(n))
-export const readAttempts = params => client.get('/gzhuoj-contest/attempts',{params}).then(r=>r.data.data)
-export const readAttempt = params => client.get('/gzhuoj-contest/attempt',{params}).then(r=>r.data.data)
+export const readAttempts = params => client.get('/scnuoj-contest/attempts',{params}).then(r=>r.data.data)
+export const readAttempt = params => client.get('/scnuoj-contest/attempt',{params}).then(r=>r.data.data)
 
 // Poll after completion so a slow request never overlaps the next refresh.
 export function useLive(keys, fetch, pending=()=>true, subscribe) {

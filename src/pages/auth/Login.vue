@@ -37,7 +37,7 @@ async function submit() {
 }
 </script>
 <template><main class="oj-auth"><form class="oj-form" @submit.prevent="submit">
-<h1>{{registering?'注册个人账号':'登录 GZHUOJ'}}</h1>
+<h1>{{registering?'注册个人账号':'登录 SCNUOJ'}}</h1>
 <div v-if="!registering" class="oj-radio"><label><input v-model="kind" type="radio" value="personal">个人</label><label><input v-model="kind" type="radio" value="team">队伍</label></div>
 <label>登录账号<input v-model="account" autocomplete="username" required :pattern="registering?'[A-Za-z0-9_]{4,32}':undefined" :maxlength="registering?32:255" :placeholder="registering?'4 至 32 位字母、数字或下划线':'请输入登录账号'"></label>
 <label v-if="registering">昵称<input v-model="nickname" required maxlength="40" autocomplete="nickname"></label>

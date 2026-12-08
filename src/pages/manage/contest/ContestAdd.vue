@@ -215,7 +215,7 @@ const frozenTimesBeforeEnd = ref(60);
 const frozenTimesAfterEnd = ref(0);
 
 const contestType = ref(1);
-const contestPassword = ref("gzhuacm");
+const contestPassword = ref("scnuacm");
 
 
 const languageSelected = ref([0, 1, 2, 3, 4]);

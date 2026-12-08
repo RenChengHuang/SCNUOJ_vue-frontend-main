@@ -7,7 +7,7 @@ const admin=computed(()=>{try{return [1,2].includes(Number(JSON.parse(atob(sessi
 function logout(){session.clearToken();router.push('/home')}
 </script>
 <template><aside class="oj-nav">
-<RouterLink to="/home" class="oj-brand"><strong>GZHUOJ</strong><span>广州大学 · 在线评测</span></RouterLink>
+<RouterLink to="/home" class="oj-brand"><strong>SCNUOJ</strong><span>华南师范大学 · 在线评测</span></RouterLink>
 <nav aria-label="主导航"><RouterLink to="/home">主页</RouterLink><RouterLink to="/problem">开放题目集</RouterLink><RouterLink to="/contest">比赛</RouterLink>
 <RouterLink v-if="route.params.contestNum" :to="'/contest/'+route.params.contestNum+'/submission'">本场提交状态</RouterLink>
 <RouterLink to="/ai">AI 算法教练</RouterLink>

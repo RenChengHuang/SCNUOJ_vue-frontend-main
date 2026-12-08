@@ -19,7 +19,7 @@ export const createContestService = async ({
   descriptionHtml,
   selectedProblems,
 }) =>
-  axios.post("gzhuoj-contest/contest/create", {
+  axios.post("scnuoj-contest/contest/create", {
     contestNum: contestNum,
     title: contestTitle,
     access: contestType,
@@ -47,7 +47,7 @@ export const getContestListService = async ({
   pageSize,
   goPage,
 }) =>
-  axios.post("/gzhuoj-contest/contest/list", {
+  axios.post("/scnuoj-contest/contest/list", {
     search: search,
     type: type,
     orders: orders,
@@ -56,7 +56,7 @@ export const getContestListService = async ({
   });
 
 export const getContestProblemsService = async ({ contestNum }) =>
-  axios.post("/gzhuoj-contest/regular/contest/problems", {
+  axios.post("/scnuoj-contest/regular/contest/problems", {
     contestNum: contestNum,
   });
 
@@ -66,7 +66,7 @@ export const submitService = async ({
   language,
   code,
 }) =>
-  axios.post("/gzhuoj-contest/submit", {
+  axios.post("/scnuoj-contest/submit", {
     contestNum: contestNum,
     problemLetterIndex: problemLetterIndex,
     language: language,
@@ -74,14 +74,14 @@ export const submitService = async ({
     });
 
 export const getLanguageOptionsService = async ({ contestNum }) =>
-  axios.get("/gzhuoj-contest/regular/contest/options/language", {
+  axios.get("/scnuoj-contest/regular/contest/options/language", {
     params: {
       contestNum: contestNum,
     },
   });
 
 export const getProblemOptionsService = async ({ contestNum }) =>
-  axios.get("/gzhuoj-contest/regular/contest/options/problem", {
+  axios.get("/scnuoj-contest/regular/contest/options/problem", {
     params: {
       contestNum: contestNum,
     },
@@ -91,7 +91,7 @@ export const getProblemContentService = async ({
   contestNum,
   problemNumInContest,
 }) =>
-  axios.get("/gzhuoj-contest/get/problem/content", {
+  axios.get("/scnuoj-contest/get/problem/content", {
     params: {
       contestNum: contestNum,
       problemNumInContest: problemNumInContest,
@@ -99,7 +99,7 @@ export const getProblemContentService = async ({
   });
 
 export const getContestBasicInfoService = async ({ contestNum }) =>
-  axios.get("/gzhuoj-contest/contest/query/basic-contest-info-for-user", {
+  axios.get("/scnuoj-contest/contest/query/basic-contest-info-for-user", {
     params: {
       contestNum: contestNum,
     },
@@ -109,7 +109,7 @@ export const getContestProblemCalculateService = async ({
   contestNum,
   problemLetterIndex,
 }) =>
-  axios.post("/gzhuoj-contest/regular/contest/problem/basic-calculation", {
+  axios.post("/scnuoj-contest/regular/contest/problem/basic-calculation", {
     contestNum: contestNum,
     problemLetterIndex: problemLetterIndex,
   });
@@ -124,7 +124,7 @@ export const getContestSubmissionsService = async ({
   currentPage,
   pageSize
 }) =>
-  axios.get("/gzhuoj-contest/regular/contest/submissions", {
+  axios.get("/scnuoj-contest/regular/contest/submissions", {
     params: {
       contestNum: contestNum,
       problemLetterIndex: problemLetterIndex,
@@ -139,4 +139,4 @@ export const getContestSubmissionsService = async ({
 
 
 export const getContestBoardService = ({ contestNum, practice = false }) =>
-  axios.post('/gzhuoj-contest/board/show', { contestNum, practice })
+  axios.post('/scnuoj-contest/board/show', { contestNum, practice })
